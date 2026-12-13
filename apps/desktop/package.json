@@ -89,8 +89,11 @@
           ]
         }
       ],
-      "category": "Education"
+      "category": "Education",
+      "executableName": "sentportal",
+      "syncDesktopName": true
     }
   },
-  "author": "Department of Software Engineering, FUTO"
+  "author": "Department of Software Engineering, FUTO",
+  "desktopName": "sentportal.desktop"
 }
