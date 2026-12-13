@@ -1,0 +1,22 @@
+{
+  "name": "@sentportal/crypto",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sentportal/shared": "workspace:*",
+    "libsodium-wrappers-sumo": "^0.8.4",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/libsodium-wrappers-sumo": "^0.8.2",
+    "vitest": "^4.0.0"
+  }
+}

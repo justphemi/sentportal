@@ -1,0 +1,96 @@
+{
+  "name": "@sentportal/desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SENTPORTAL desktop app",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k -n screens,electron \"next dev --port 3123\" \"wait-on http://localhost:3123 && node scripts/build-electron.mjs && electron .\"",
+    "build": "next build && node scripts/build-electron.mjs",
+    "start": "electron .",
+    "package": "pnpm build && electron-builder",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.electron.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@sentportal/crypto": "workspace:*",
+    "@sentportal/shared": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^10.1.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "next": "16.5.1",
+    "playwright-core": "^1.66.0",
+    "qrcode-generator": "2.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "read-excel-file": "^9.3.26",
+    "vitest": "^4.0.0",
+    "wait-on": "^9.5.1",
+    "write-excel-file": "4.1.13",
+    "zod": "^4.1.0"
+  },
+  "build": {
+    "appId": "ng.edu.futo.seng.sentportal",
+    "productName": "SENTPORTAL",
+    "files": [
+      "dist-electron/**",
+      "out/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "protocols": [
+      {
+        "name": "SENTPORTAL",
+        "schemes": [
+          "sentportal"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education"
+    },
+    "copyright": "Department of Software Engineering, FUTO",
+    "artifactName": "SENTPORTAL-${version}-${os}-${arch}.${ext}",
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Education"
+    }
+  },
+  "author": "Department of Software Engineering, FUTO"
+}

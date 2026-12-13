@@ -1,0 +1,16 @@
+/* fields side by side with their button at the end, used for short forms
+   that sit above a table. they wrap onto new lines on a narrow window. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.row > * {
+  flex: 0 1 260px;
+}
+
+.row > button {
+  flex: 0 0 auto;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "sentportal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "software engineering transcript portal for the department of software engineering, futo",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "dev:db": "bash scripts/start-local-database.sh",
+    "dev:api": "pnpm --filter @sentportal/api dev",
+    "dev:desktop": "pnpm --filter @sentportal/desktop dev",
+    "db:migrate": "pnpm --filter @sentportal/api db:migrate",
+    "add-account": "pnpm --filter @sentportal/api add-account"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "^24.0.0"
+  }
+}

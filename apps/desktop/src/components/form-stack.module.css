@@ -1,0 +1,16 @@
+/* a column of fields and buttons, used by the login, setup and recovery forms */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.note {
+  color: var(--grey-text);
+}

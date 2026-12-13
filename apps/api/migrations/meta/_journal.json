@@ -1,0 +1,62 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797116944276,
+      "tag": "0000_login-and-devices",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797126747016,
+      "tag": "0001_classes-and-advisors",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797128388443,
+      "tag": "0002_students-and-audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797130092684,
+      "tag": "0003_results-and-courses",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797188273761,
+      "tag": "0004_course-titles-and-history",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797190273833,
+      "tag": "0005_transcripts",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797191692422,
+      "tag": "0006_transcript-workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797193203849,
+      "tag": "0007_key-change",
+      "breakpoints": true
+    }
+  ]
+}

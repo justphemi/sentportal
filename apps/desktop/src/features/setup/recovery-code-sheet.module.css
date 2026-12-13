@@ -1,0 +1,29 @@
+.sheet {
+  border: 1px solid var(--black);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+}
+
+.small {
+  color: var(--grey-text);
+}
+
+.confirm {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.confirm input {
+  margin-top: 4px;
+  accent-color: var(--green);
+}

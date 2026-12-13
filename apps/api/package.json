@@ -1,0 +1,31 @@
+{
+  "name": "@sentportal/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx --watch src/server/start-server.ts",
+    "start": "node --env-file-if-exists=.env --import tsx src/server/start-server.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env --import tsx src/scripts/run-migrations.ts",
+    "add-account": "node --env-file-if-exists=.env --import tsx src/scripts/add-account.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "TEST_DATABASE_URL=${TEST_DATABASE_URL:-postgres://sentportal@localhost:5433/sentportal_test} vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@sentportal/crypto": "workspace:*",
+    "@sentportal/shared": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.26",
+    "pg": "^8.23.1",
+    "resend": "^6.0.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.16",
+    "vitest": "^4.0.0"
+  }
+}
