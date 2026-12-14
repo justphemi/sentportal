@@ -1,6 +1,7 @@
 import { createDataLocker, type DataLocker, type DepartmentKey } from "@sentportal/crypto";
 import { forgetImport } from "../class-list/class-list-import";
 import { forgetResultImport } from "../result-sheet/result-sheet-import";
+import { rememberRole } from "./signed-in-role";
 
 // the unlocked department key lives only here, in the main process's memory,
 // while someone is logged in on an approved device. it is never written to
@@ -36,4 +37,5 @@ export function forgetDepartmentKey(): void {
   forgetResultImport();
   unlocked?.departmentKey.fill(0);
   unlocked = null;
+  rememberRole(null);
 }

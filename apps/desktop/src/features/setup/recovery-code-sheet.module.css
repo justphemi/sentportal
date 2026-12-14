@@ -1,5 +1,5 @@
 .sheet {
-  border: 1px solid var(--black);
+  border: 1px solid var(--border);
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
@@ -14,7 +14,7 @@
 }
 
 .small {
-  color: var(--grey-text);
+  color: var(--muted-text);
 }
 
 .confirm {

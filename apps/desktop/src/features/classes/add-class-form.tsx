@@ -6,8 +6,8 @@ import { TextField } from "../../components/text-field";
 import rowStyles from "../../components/form-row.module.css";
 import type { DepartmentAdmin } from "../admin/use-department-admin";
 
-// adds a class by its entry session, e.g. classes that were already
-// running before the department started using sentportal
+// adds an older class by its entry session, e.g. a class that graduated
+// before the department started using sentportal and still needs transcripts
 export function AddClassForm({ admin }: { readonly admin: DepartmentAdmin }) {
   const [entrySession, setEntrySession] = useState("");
 
@@ -20,9 +20,9 @@ export function AddClassForm({ admin }: { readonly admin: DepartmentAdmin }) {
 
   return (
     <form className={rowStyles.row} onSubmit={add} noValidate>
-      <TextField label="Entry session" placeholder="2022/2023" value={entrySession} onChange={setEntrySession} />
+      <TextField label="Set (entry session)" placeholder="2022/2023" value={entrySession} onChange={setEntrySession} />
       <Button type="submit" isBusy={admin.busyWith === "add-class"} busyText="Adding">
-        Add class
+        Add older set
       </Button>
     </form>
   );

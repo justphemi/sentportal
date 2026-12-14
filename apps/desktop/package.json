@@ -41,7 +41,8 @@
       "package.json"
     ],
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "build"
     },
     "protocols": [
       {
@@ -59,7 +60,8 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "icon": "build/icon.ico"
     },
     "mac": {
       "target": [
@@ -71,7 +73,8 @@
           ]
         }
       ],
-      "category": "public.app-category.education"
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns"
     },
     "copyright": "Department of Software Engineering, FUTO",
     "artifactName": "SENTPORTAL-${version}-${os}-${arch}.${ext}",
@@ -91,7 +94,8 @@
       ],
       "category": "Education",
       "executableName": "sentportal",
-      "syncDesktopName": true
+      "syncDesktopName": true,
+      "icon": "build/icon.png"
     }
   },
   "author": "Department of Software Engineering, FUTO",

@@ -16,6 +16,7 @@ function DevicesContent({ thisDeviceId }: { readonly thisDeviceId: string }) {
 
   return (
     <>
+      <h1>Computers</h1>
       <ProblemText message={problem} />
       <section>
         <h2>Waiting for approval</h2>

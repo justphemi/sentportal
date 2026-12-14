@@ -6,11 +6,22 @@ import {
 } from "../main/class-encryption";
 import { heldDepartmentKey } from "../main/department-key-holder";
 import { handleBridgeCall, isText } from "./handle-bridge-call";
+import { fillClassesInSession } from "../main/fill-classes-in-session";
 import { loadOverview } from "./load-classes-overview";
+
+// the overview, after adding any of the five classes in session that are
+// missing, so the hod's classes are always complete
+async function completeOverview() {
+  const overview = await loadOverview();
+  if (!overview.ok) return overview;
+  const filled = await fillClassesInSession(overview.value);
+  if (!filled.ok) return filled;
+  return filled.value > 0 ? loadOverview() : overview;
+}
 
 // the hod's classes and the current session
 export function registerClassHandlers(): void {
-  handleBridgeCall("classes.overview", loadOverview);
+  handleBridgeCall("classes.overview", completeOverview);
 
   handleBridgeCall("classes.add", async (typedSession: unknown) => {
     const entrySession = isText(typedSession, 20) ? readSessionName(typedSession) : null;

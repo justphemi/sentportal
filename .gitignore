@@ -18,3 +18,4 @@ AGENTS.md
 .idea/
 dist-electron
 *.log
+test-sheets/

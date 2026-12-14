@@ -153,3 +153,26 @@ describe("comparing with what is saved", () => {
     expect(compareClassLists(savedList, [listed("1001", "Ada Obi", null)], true).changed).toHaveLength(1);
   });
 });
+
+describe("futo's official class list", () => {
+  // the shape of the real list: the portal's short student id sits before
+  // the matric number, and some students share a student id
+  const rows = readCsv(
+    [
+      "S/N,StudentId,FULL NAME,MATRIC NO.",
+      "1,69599,ABIBO  MELVIN,20231376642",
+      "2,64534,ABONYI KENECHUKWU,20231368312",
+      "3,69599,ADA OBI,20231398092",
+      "4,,MONYE SAMUEL,20221309702",
+    ].join("\n"),
+  );
+
+  it("takes the matric number, not the student id", () => {
+    const columns = detectClassListColumns(rows);
+    expect(columns).toMatchObject({ headerRow: 0, regNumber: 3, nameParts: [2] });
+    const read = readClassList(rows, columns!);
+    expect(read.problems).toEqual([]);
+    expect(read.students.map((student) => student.regNumber)).toEqual(["20231376642", "20231368312", "20231398092", "20221309702"]);
+    expect(read.students[0]?.name).toBe("ABIBO MELVIN");
+  });
+});

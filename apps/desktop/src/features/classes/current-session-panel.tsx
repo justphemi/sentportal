@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sessionForDate } from "@sentportal/shared";
 import { Button } from "../../components/button";
 import type { DepartmentAdmin } from "../admin/use-department-admin";
 import { AdvanceSessionConfirm } from "./advance-session-confirm";
@@ -19,7 +20,7 @@ export function CurrentSessionPanel({ admin }: { readonly admin: DepartmentAdmin
 
   // nothing set yet: the only thing to do is set it
   if (!overview.currentSession) {
-    return <SessionForm admin={admin} startingValue="" />;
+    return <SessionForm admin={admin} startingValue={sessionForDate(new Date())} />;
   }
 
   if (mode === "correcting") {

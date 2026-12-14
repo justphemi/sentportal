@@ -15,15 +15,24 @@ function levelText(row: ClassRow, hasCurrentSession: boolean): string {
   return row.standing ? standingLabel(row.standing) : "-";
 }
 
-// every class with its level and advisor. the advisor is changed right in
-// the table; removing a class asks first.
-export function ClassesTable({ admin }: { readonly admin: DepartmentAdmin }) {
+// classes with their level and advisor. the advisor is changed right in
+// the table. the five classes in session are made by the app and always
+// there, so only other classes can be removed (removing asks first).
+export function ClassesTable({
+  admin,
+  rows,
+  empty,
+}: {
+  readonly admin: DepartmentAdmin;
+  readonly rows: readonly ClassRow[];
+  readonly empty: string;
+}) {
   const { overview, advisors } = admin;
   if (!overview || !advisors) {
     return null;
   }
-  if (overview.classes.length === 0) {
-    return <p className={styles.empty}>No classes yet.</p>;
+  if (rows.length === 0) {
+    return <p className={styles.empty}>{empty}</p>;
   }
 
   return (
@@ -31,14 +40,14 @@ export function ClassesTable({ admin }: { readonly admin: DepartmentAdmin }) {
       <table className={styles.table}>
         <thead>
           <tr>
-            <th>Entry session</th>
+            <th>Set</th>
             <th>Level</th>
             <th>Advisor</th>
             <th />
           </tr>
         </thead>
         <tbody>
-          {overview.classes.map((row) => (
+          {rows.map((row) => (
             <tr key={row.id}>
               <td>{row.entrySession ?? "Unreadable"}</td>
               <td>{levelText(row, overview.currentSession !== null)}</td>
@@ -58,12 +67,14 @@ export function ClassesTable({ admin }: { readonly admin: DepartmentAdmin }) {
               </td>
               <td>
                 <div className={styles.actions}>
+                  {row.standing?.kind !== "level" && (
                   <ConfirmButton
                     label="Remove"
                     confirmLabel="Yes, remove"
                     isBusy={admin.busyWith === `remove:${row.id}`}
                     onConfirm={() => void admin.run(`remove:${row.id}`, () => admin.bridge.classes.remove(row.id))}
                   />
+                  )}
                 </div>
               </td>
             </tr>

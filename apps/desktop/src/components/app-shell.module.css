@@ -1,62 +1,184 @@
+/* the side menu on the left, the page on the right. the menu stays put
+   while the page scrolls. */
 .shell {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
 }
 
-.bar {
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  transition: background-color var(--quick);
+}
+
+.top {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
-  padding: var(--space-3) var(--space-5);
-  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+/* only shown on a narrow window */
+.menuButton {
+  display: none;
+  font: inherit;
+  font-weight: 600;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.fold {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
 }
 
 .nav {
   display: flex;
+  flex-direction: column;
   gap: var(--space-5);
-  flex: 1;
+  padding: var(--space-2) var(--space-3);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.groupTitle {
+  padding: 0 var(--space-3) var(--space-1);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-text);
 }
 
 .link {
-  color: var(--black);
+  display: block;
+  padding: 7px var(--space-3);
+  border-left: 3px solid transparent;
+  color: var(--text);
   text-decoration: none;
-  padding: var(--space-1) 0;
-  border-bottom: 2px solid transparent;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick),
+    color var(--quick);
 }
 
 .link:hover {
-  color: var(--green-dark);
+  background: var(--background);
 }
 
-.current {
-  border-bottom-color: var(--green);
+.current,
+.current:hover {
+  border-left-color: var(--green);
+  background: var(--background);
   font-weight: 600;
 }
 
-.account {
+.foot {
   display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  color: var(--grey-text);
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--line);
+  margin-top: var(--space-5);
 }
 
-.content {
-  padding: var(--space-6) var(--space-5);
-  max-width: 1100px;
-  width: 100%;
+.foot > button {
+  align-self: flex-start;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.role {
+  font-size: 13px;
+  color: var(--muted-text);
+}
+
+.main {
+  min-width: 0;
+  padding: var(--space-7) var(--space-7) var(--space-7);
+}
+
+/* each page fades in a little when it opens */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+  animation: arrive 180ms ease-out;
 }
 
-@media (max-width: 760px) {
-  .bar {
-    flex-wrap: wrap;
-    gap: var(--space-3);
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
-  .nav {
-    order: 3;
-    flex-basis: 100%;
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* a middling window: less space around the page */
+@media (max-width: 1100px) {
+  .main {
+    padding: var(--space-6) var(--space-5);
+  }
+}
+
+/* a narrow window: the menu becomes a bar at the top, folded behind a button */
+@media (max-width: 820px) {
+  .shell {
+    display: block;
+  }
+
+  .side {
+    position: sticky;
+    height: auto;
+    z-index: 2;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .top {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .menuButton {
+    display: block;
+  }
+
+  .fold {
+    display: none;
+    max-height: calc(100vh - 56px);
+  }
+
+  .open .fold {
+    display: flex;
+    animation: arrive 140ms ease-out;
+  }
+
+  .main {
+    padding: var(--space-5) var(--space-4);
   }
 }

@@ -12,6 +12,7 @@ function AdvisorsContent() {
   const admin = useDepartmentAdmin();
   return (
     <>
+      <h1>Advisors</h1>
       <ProblemText message={admin.problem} />
       <section>
         <h2>Advisors</h2>

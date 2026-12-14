@@ -4,6 +4,7 @@ import type { AppState, BridgeResult } from "../bridge/bridge-types";
 import { callApi } from "./call-api";
 import { forgetDepartmentKey, heldDepartmentKey, holdDepartmentKey } from "./department-key-holder";
 import { loadDeviceIdentity } from "./device-identity";
+import { rememberRole } from "./signed-in-role";
 import { readSessionToken } from "./saved-session";
 
 // asks the server who is logged in on this computer and decides which
@@ -44,6 +45,7 @@ export async function workOutAppState(): Promise<BridgeResult<AppState>> {
   }
 
   // already unlocked with this same key version: nothing more to do
+  rememberRole(account.role);
   if (heldDepartmentKey()?.keyVersion === keyVersion) {
     return succeed({ screen: "ready", account, deviceId: device.id });
   }

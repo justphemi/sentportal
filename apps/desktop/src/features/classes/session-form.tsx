@@ -6,9 +6,9 @@ import { TextField } from "../../components/text-field";
 import rowStyles from "../../components/form-row.module.css";
 import type { DepartmentAdmin } from "../admin/use-department-admin";
 
-// sets the current session, the first time or to correct a mistake.
-// correcting doesn't add or remove any class; it only changes which level
-// each class is shown at.
+// sets the current session, the first time or to correct a mistake. the
+// five classes in that session are then made by the app; correcting
+// removes no class, it only changes which level each one is shown at.
 export function SessionForm({
   admin,
   startingValue,
@@ -36,6 +36,7 @@ export function SessionForm({
       <Button type="submit" kind="main" isBusy={admin.busyWith === "set-session"} busyText="Saving">
         Save
       </Button>
+      {!onDone && <p className="muted">Suggested from today's date. Change it if the department is in a different session.</p>}
       {onDone && (
         <Button kind="quiet" onClick={onDone}>
           Cancel

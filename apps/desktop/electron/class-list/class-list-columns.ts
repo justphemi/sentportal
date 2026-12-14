@@ -22,7 +22,7 @@ function simplify(title: string): string {
 }
 
 const titlePatterns = {
-  regNumber: /^(reg|regno|regnum|regnumber|registration|registrationno|registrationnumber|matric|matricno|matricnumber|studentid)$/,
+  regNumber: /^(reg|regno|regnum|regnumber|registration|registrationno|registrationnumber|matric|matricno|matricnumber)$/,
   fullName: /^(name|names|fullname|fullnames|studentname|studentsname|nameofstudent|namesofstudents|nameofstudents)$/,
   surname: /^(surname|lastname|familyname)$/,
   firstName: /^(firstname|givenname|forename)$/,
@@ -31,6 +31,26 @@ const titlePatterns = {
 };
 
 type TitleKind = keyof typeof titlePatterns;
+
+// a futo list can carry the portal's short "StudentId" next to the real
+// "MATRIC NO.", so a title alone isn't trusted for the reg number: of the
+// columns titled like one, the one with the most different reg numbers
+// below it wins
+function findRegNumberColumn(rows: SheetRows, titleRow: number): number | null {
+  const titles = rows[titleRow] ?? [];
+  const below = rows.slice(titleRow + 1);
+  let bestColumn: number | null = null;
+  let bestCount = -1;
+  for (const [column, title] of titles.entries()) {
+    if (!titlePatterns.regNumber.test(simplify(title))) continue;
+    const count = new Set(below.map((row) => cellAt(row, column)).filter((value) => cleanRegNumber(value).ok)).size;
+    if (count > bestCount) {
+      bestColumn = column;
+      bestCount = count;
+    }
+  }
+  return bestColumn;
+}
 
 // the first column in a row whose title matches, or null
 function findTitle(row: readonly string[], kind: TitleKind): number | null {
@@ -42,7 +62,7 @@ function findTitle(row: readonly string[], kind: TitleKind): number | null {
 function columnsFromTitles(rows: SheetRows): ClassListColumns | null {
   for (let rowIndex = 0; rowIndex < Math.min(rows.length, rowsToSearchForTitles); rowIndex += 1) {
     const row = rows[rowIndex] ?? [];
-    const regNumber = findTitle(row, "regNumber");
+    const regNumber = findRegNumberColumn(rows, rowIndex);
     if (regNumber === null) continue;
 
     const fullName = findTitle(row, "fullName");

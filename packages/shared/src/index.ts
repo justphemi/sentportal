@@ -40,3 +40,5 @@ export * from "./transcripts/transcript-snapshot";
 export * from "./transcripts/transcript-serial";
 export { mostListedTranscripts, type StoredTranscript, type TranscriptStatus } from "./api/routes/transcript-routes";
 export { keyChangeTables, type KeyChangeTable, type KeyChangeRow } from "./api/routes/key-change-routes";
+export { classesInSession } from "./cohorts/classes-in-session";
+export { sessionForDate } from "./cohorts/session-for-date";

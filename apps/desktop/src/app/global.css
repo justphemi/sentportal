@@ -1,13 +1,22 @@
 /* the whole look of the app lives in these few values.
-   white, black and futo green. flat: no shadows, no gradients, no rounded pills. */
+   white, black and futo green. flat: no shadows, no gradients, no rounded pills.
+   colours are named by what they do, so the dark theme only swaps values. */
 :root {
   --green: #0a993a;
-  --green-dark: #044111;
-  --black: #0d0d0d;
-  --grey-text: #555555;
-  --line: #dcdcdc;
-  --surface: #f2f2f2;
-  --white: #ffffff;
+  --green-hover: #077a2e;
+  --on-green: #ffffff;
+  --link: #044111;
+
+  --background: #ffffff;
+  --surface: #f4f4f4;
+  --line: #e2e2e2;
+  --border: #0d0d0d;
+  --text: #0d0d0d;
+  --muted-text: #595959;
+
+  /* a signature is always shown on white, like the paper it goes on */
+  --paper: #ffffff;
+  --ink: #0d0d0d;
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
@@ -21,6 +30,37 @@
   --space-7: 48px;
 
   --radius: 2px;
+  --quick: 140ms ease;
+
+  color-scheme: light;
+}
+
+/* the dark theme: chosen in the app, or following the computer when the
+   app is set to match it */
+:root[data-theme="dark"] {
+  --green-hover: #0cb444;
+  --link: #5fd08a;
+  --background: #0d0d0d;
+  --surface: #171717;
+  --line: #2a2a2a;
+  --border: #6b6b6b;
+  --text: #f2f2f2;
+  --muted-text: #a6a6a6;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --green-hover: #0cb444;
+    --link: #5fd08a;
+    --background: #0d0d0d;
+    --surface: #171717;
+    --line: #2a2a2a;
+    --border: #6b6b6b;
+    --text: #f2f2f2;
+    --muted-text: #a6a6a6;
+    color-scheme: dark;
+  }
 }
 
 * {
@@ -31,12 +71,15 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--white);
-  color: var(--black);
+  background: var(--background);
+  color: var(--text);
   font-family: var(--font);
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--quick),
+    color var(--quick);
 }
 
 h1,
@@ -48,11 +91,16 @@ h3 {
 }
 
 h1 {
-  font-size: 22px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
 }
 
 h2 {
   font-size: 17px;
+}
+
+h3 {
+  font-size: 15px;
 }
 
 p {
@@ -60,7 +108,9 @@ p {
 }
 
 a {
-  color: var(--green-dark);
+  color: var(--link);
+  text-underline-offset: 3px;
+  transition: color var(--quick);
 }
 
 /* keyboard users always see where they are */
@@ -77,8 +127,16 @@ address {
   font-style: normal;
 }
 
-/* printing shows only what's marked printable (e.g. the recovery code sheet) */
+/* printing shows only what's marked printable (e.g. the recovery code sheet),
+   always dark on white */
 @media print {
+  :root,
+  :root[data-theme="dark"] {
+    --background: #ffffff;
+    --text: #0d0d0d;
+    --border: #0d0d0d;
+    --muted-text: #595959;
+  }
   body * {
     visibility: hidden;
   }
@@ -101,5 +159,15 @@ section {
 
 /* secondary text */
 .muted {
-  color: var(--grey-text);
+  color: var(--muted-text);
+}
+
+/* less movement for people who ask their computer for it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

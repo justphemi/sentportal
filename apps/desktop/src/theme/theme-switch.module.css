@@ -1,0 +1,35 @@
+.switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.option {
+  font: inherit;
+  font-size: 13px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color var(--quick),
+    color var(--quick);
+}
+
+.option + .option {
+  border-left: 1px solid var(--border);
+}
+
+.option:hover {
+  background: var(--surface);
+}
+
+.chosen,
+.chosen:hover {
+  background: var(--text);
+  color: var(--background);
+  font-weight: 600;
+}
